@@ -2,8 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { extractTree, extractStoryTree } from "../src/index.js";
-import { getHelpText } from "../src/v4/index.js";
+import { extractTree, extractStoryTree, extractImports, getHelpText } from "../src/index.js";
 
 const require = createRequire(import.meta.url);
 const pkg = require("../package.json");
@@ -22,6 +21,7 @@ if (args.includes("--version") || args.includes("-v")) {
 }
 
 const isStory = args.includes("--story");
+const isImports = args.includes("--imports");
 const outIdx = args.indexOf("--out");
 const outFile = outIdx !== -1 ? args[outIdx + 1] : null;
 const targetArg = args.find((arg, i) => !arg.startsWith("-") && (outIdx === -1 || i !== outIdx + 1));
@@ -33,12 +33,17 @@ if (!fs.existsSync(targetDir)) {
   process.exit(1);
 }
 
-const tree = isStory ? extractStoryTree(targetDir) : extractTree(targetDir);
+const tree = isImports
+  ? extractImports(targetDir)
+  : isStory
+    ? extractStoryTree(targetDir)
+    : extractTree(targetDir);
 const json = JSON.stringify(tree, null, 2);
 
 if (outFile) {
+  const label = isImports ? "imports.json" : isStory ? "tree-story.json" : "tree.json";
   fs.writeFileSync(path.resolve(outFile), `${json}\n`, "utf8");
-  console.log(`Wrote ${isStory ? "tree-story.json" : "tree.json"} -> ${path.resolve(outFile)}`);
+  console.log(`Wrote ${label} -> ${path.resolve(outFile)}`);
 } else {
   console.log(json);
 }
