@@ -97,4 +97,32 @@ export function traverseTree(tree, onVisit) {
   return traverseJson(tree, onVisit);
 }
 
+/**
+ * Returns CLI help text describing all v4 commands, flavours, and options.
+ */
+export function getHelpText() {
+  return `extract-tree — Extract folder/file trees and story trees as JSON
+
+Usage:
+  extract-tree [dir] [options]
+  extract-tree help | h | -h | -help | --help
+
+Options:
+  --story           Extract only mapped story files/folders (tree-story.json)
+  --out <file>      Write output JSON to a file (e.g. --out tree.json)
+  h, help, -h,
+  -help, --help     Show this help message
+  -v, --version     Show the package version
+
+Examples:
+  npx extract-tree                                   Print mapped tree.json of current directory
+  npx extract-tree ./my-app                          Scan a specific folder
+  npx extract-tree ./my-app --out tree.json          Save tree.json to disk
+  npx extract-tree ./my-app --story                  Print pruned tree-story.json
+  npx extract-tree ./my-app --story --out tree-story.json
+                                                     Save pruned tree-story.json to disk
+  npx extract-tree help                              Show this help (also: h, -h, -help, --help)
+`;
+}
+
 export default extractTree;
