@@ -1,6 +1,6 @@
 {
   "name": "extract-tree",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Zero-dependency folder and file scanner that extracts a pure tree.json representation from disk.",
   "type": "module",
   "bin": {
@@ -27,6 +27,14 @@
   },
   "license": "MIT",
   "author": "KeshavSoft",
+  "homepage": "https://keshavsoft.github.io/extract-tree/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/extract-tree.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keshavsoft/extract-tree/issues"
+  },
   "keywords": [
     "tree",
     "tree-json",

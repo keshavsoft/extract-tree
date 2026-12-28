@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>extract-tree · KeshavSoft</title>
+  <style>
+    :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --blue: #2563eb; --bg: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+    header {
+      background: #fff; border-bottom: 1px solid var(--line);
+      padding: 16px max(24px, calc((100% - 980px)/2));
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; color: var(--blue); text-decoration: none; font-size: 18px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--blue); }
+    main { max-width: 980px; margin: 0 auto; padding: 52px 24px 72px; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--blue); background: #eff6ff;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.03em; line-height: 1.1; margin: 14px 0 12px; }
+    .lead { color: var(--muted); font-size: 19px; max-width: 720px; margin: 0 0 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .btn {
+      display: inline-block; padding: 11px 18px; border-radius: 9px; font-weight: 650;
+      text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    h2 { font-size: 24px; letter-spacing: -0.02em; margin: 40px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; color: var(--blue); }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 18px 20px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre code { background: none; padding: 0; }
+    footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--muted); font-size: 14px; background: #fff; }
+    footer a { color: var(--blue); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="./index.html">extract-tree</a>
+    <nav>
+      <a href="./index.html">Overview</a>
+      <a href="https://github.com/keshavsoft/extract-tree/blob/main/README.md" target="_blank" rel="noopener noreferrer">README ↗</a>
+      <a href="https://www.npmjs.com/package/extract-tree" target="_blank" rel="noopener noreferrer">npm ↗</a>
+      <a href="https://github.com/keshavsoft/extract-tree" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="eyebrow">KeshavSoft · tree.json Extractor · v2</span>
+    <h1>Turn any folder into pure <code>tree.json</code>.</h1>
+    <p class="lead">One focused command to snapshot your physical folders and files into clean JSON—with built-in <code>json-traversal-core</code> support for walking the extracted tree.</p>
+
+    <div class="actions">
+      <a class="btn primary" href="https://www.npmjs.com/package/extract-tree" target="_blank" rel="noopener noreferrer">View on npm ↗</a>
+      <a class="btn" href="https://github.com/keshavsoft/extract-tree" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      <a class="btn" href="https://github.com/keshavsoft/extract-tree/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read README</a>
+    </div>
+
+    <h2>Quick Start (CLI)</h2>
+    <pre><code>npx extract-tree
+npx extract-tree ./my-app
+npx extract-tree ./my-app --out tree.json</code></pre>
+
+    <h2>Quick Start (Node / ESM)</h2>
+    <pre><code>import extractTree, { traverseTree } from "extract-tree";
+
+const tree = extractTree(process.cwd());
+traverseTree(tree, (key, value, path) => {
+  console.log(path, value === null ? "file" : "folder");
+});</code></pre>
+
+    <h2>Version Story</h2>
+    <div class="grid">
+      <section class="card">
+        <h3>v1 · Preserved</h3>
+        <p>Zero-dependency recursive filesystem scanner producing pure <code>tree.json</code> (folders = objects, files = <code>null</code>).</p>
+      </section>
+      <section class="card">
+        <h3>v2 · Active</h3>
+        <p>Adds <code>traverseTree(tree, onVisit)</code> powered by <a href="https://www.npmjs.com/package/json-traversal-core"><code>json-traversal-core</code></a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    KeshavSoft · MIT License ·
+    <a href="https://github.com/keshavsoft/extract-tree/blob/main/README.md">README</a> ·
+    <a href="https://keshavsoft.github.io/extract-tree/">GitHub Pages</a> ·
+    <a href="https://www.npmjs.com/package/extract-tree">npm</a> ·
+    <a href="https://github.com/keshavsoft/extract-tree">GitHub</a>
+  </footer>
+</body>
+
+</html>
