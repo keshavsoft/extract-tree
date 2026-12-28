@@ -1,1 +1,1 @@
-export { extractTree, mapTree, traverseTree, extractTree as default } from "./v3/index.js";
+export { extractTree, extractStoryTree, mapTree, pruneTree, traverseTree, extractTree as default } from "./v4/index.js";
