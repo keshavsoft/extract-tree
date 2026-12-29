@@ -1,7 +1,7 @@
 {
   "name": "extract-tree",
-  "version": "1.6.0",
-  "description": "Zero-dependency folder and file scanner that extracts a pure tree.json representation from disk.",
+  "version": "1.7.1",
+  "description": "Folder/file scanner that extracts tree.json, story trees, recursive import graphs, and mounted route trees from disk.",
   "type": "module",
   "bin": {
     "extract-tree": "./bin/cli.js"
@@ -9,12 +9,11 @@
   "main": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./v1": "./src/v1/index.js",
-    "./v2": "./src/v2/index.js",
     "./v3": "./src/v3/index.js",
     "./v4": "./src/v4/index.js",
     "./v5": "./src/v5/index.js",
-    "./v6": "./src/v6/index.js"
+    "./v6": "./src/v6/index.js",
+    "./v7": "./src/v7/index.js"
   },
   "files": [
     "bin",
@@ -23,7 +22,7 @@
   ],
   "scripts": {
     "start": "node ./bin/cli.js",
-    "check": "node --check bin/cli.js && node --check src/index.js && node --check src/v1/index.js",
+    "check": "node --check bin/cli.js && node --check src/index.js && node --check src/v7/index.js",
     "test": "node --test \"test/**/*.test.js\""
   },
   "engines": {
@@ -47,8 +46,8 @@
     "keshavsoft"
   ],
   "dependencies": {
-    "ast-knowledge": "file:../ast-knowledge",
-    "json-api-builder-input": "^1.21.1",
+    "ast-knowledge": "^1.4.1",
+    "json-api-builder-input": "^1.23.1",
     "json-traversal-core": "^1.2.1"
   }
 }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import extractTree from "../../src/index.js";
+import extractTree from "../../archive/src/v1/index.js";
 
 test("extracts folders as objects and files as null, ignoring node_modules and .git", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "extract-tree-"));

@@ -2,7 +2,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { extractTree, extractStoryTree, extractImports, getHelpText } from "../src/index.js";
+import {
+  extractTree,
+  extractStoryTree,
+  extractLiveStoryTree,
+  extractImports,
+  extractImportGraph,
+  getHelpText
+} from "../src/index.js";
 
 const require = createRequire(import.meta.url);
 const pkg = require("../package.json");
@@ -21,10 +28,21 @@ if (args.includes("--version") || args.includes("-v")) {
 }
 
 const isStory = args.includes("--story");
+const isLiveStory = args.includes("--live-story");
 const isImports = args.includes("--imports");
+const isGraph = args.includes("--graph");
+const noMap = args.includes("--no-map");
+
 const outIdx = args.indexOf("--out");
 const outFile = outIdx !== -1 ? args[outIdx + 1] : null;
-const targetArg = args.find((arg, i) => !arg.startsWith("-") && (outIdx === -1 || i !== outIdx + 1));
+const entryIdx = args.indexOf("--entry");
+const entryFile = entryIdx !== -1 ? args[entryIdx + 1] : "app.js";
+
+const valueIndices = new Set();
+if (outIdx !== -1) valueIndices.add(outIdx + 1);
+if (entryIdx !== -1) valueIndices.add(entryIdx + 1);
+
+const targetArg = args.find((arg, i) => !arg.startsWith("-") && !valueIndices.has(i));
 const targetDir = path.resolve(targetArg ?? process.cwd());
 
 if (!fs.existsSync(targetDir)) {
@@ -33,15 +51,28 @@ if (!fs.existsSync(targetDir)) {
   process.exit(1);
 }
 
-const tree = isImports
-  ? extractImports(targetDir)
-  : isStory
-    ? extractStoryTree(targetDir)
-    : extractTree(targetDir);
-const json = JSON.stringify(tree, null, 2);
+let result;
+let label = "tree.json";
+
+if (isGraph) {
+  result = extractImportGraph(targetDir, entryFile);
+  label = "import-graph.json";
+} else if (isLiveStory) {
+  result = extractLiveStoryTree(targetDir, { entry: entryFile });
+  label = "live-story.json";
+} else if (isImports) {
+  result = extractImports(targetDir, entryFile);
+  label = "imports.json";
+} else if (isStory) {
+  result = extractStoryTree(targetDir);
+  label = "tree-story.json";
+} else {
+  result = extractTree(targetDir, { map: !noMap });
+}
+
+const json = JSON.stringify(result, null, 2);
 
 if (outFile) {
-  const label = isImports ? "imports.json" : isStory ? "tree-story.json" : "tree.json";
   fs.writeFileSync(path.resolve(outFile), `${json}\n`, "utf8");
   console.log(`Wrote ${label} -> ${path.resolve(outFile)}`);
 } else {
