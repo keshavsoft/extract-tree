@@ -5,54 +5,50 @@
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-16a34a)](./package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-slate)](./package.json)
 
-Folder and file scanner that extracts a pure **`tree.json`** representation from disk (folders = objects, files = `null`), with built-in **`json-traversal-core`** traversal in `v2`.
+Folder/file scanner that extracts **`tree.json`**, mapped **story trees**, **recursive import graphs**, and **mounted HTTP route trees** from disk — powered by [`json-traversal-core`](https://www.npmjs.com/package/json-traversal-core), [`json-api-builder-input`](https://www.npmjs.com/package/json-api-builder-input), and [`ast-knowledge`](https://www.npmjs.com/package/ast-knowledge).
 
 ## Links
 
 - **Docs (GitHub Pages):** [https://keshavsoft.github.io/extract-tree/](https://keshavsoft.github.io/extract-tree/) · [Local HTML](./docs/index.html)
 - **npm:** [https://www.npmjs.com/package/extract-tree](https://www.npmjs.com/package/extract-tree)
 - **GitHub:** [https://github.com/keshavsoft/extract-tree](https://github.com/keshavsoft/extract-tree)
-- **Dependency:** [`json-traversal-core`](https://www.npmjs.com/package/json-traversal-core)
 
 ## CLI Usage (`npx`)
 
 ```bash
-npx extract-tree                          # print tree.json of current directory
-npx extract-tree ./my-app                 # scan a specific folder
-npx extract-tree ./my-app --out tree.json # save tree.json to disk
+npx extract-tree                                   # mapped tree.json of cwd
+npx extract-tree ./my-app --no-map                 # pure tree.json (files = null)
+npx extract-tree ./my-app --story                  # pruned mapped story tree
+npx extract-tree ./my-app --live-story             # story tree reachable from app.js
+npx extract-tree ./my-app --imports                # npm + relative imports & routeCalls
+npx extract-tree ./my-app --graph                  # recursive import graph + routeTree
+npx extract-tree ./my-app --graph --entry http/v3/app.js --out graph.json
 ```
 
-## Programmatic Usage
+## Programmatic Usage (`src/v7/` · `1.7.1`)
 
 ```js
-import extractTree, { traverseTree } from "extract-tree";
+import extractTree, {
+  extractStoryTree,
+  extractLiveStoryTree,
+  extractImports,
+  extractImportGraph,
+  traverseTree
+} from "extract-tree";
 
-const tree = extractTree(process.cwd());
-console.log(tree);
-
-// Walk the extracted tree.json using json-traversal-core
-traverseTree(tree, (key, value, path) => {
-  console.log(path, value === null ? "file" : "folder");
-});
+const graph = extractImportGraph("./my-app", "app.js");
+console.log(graph.files, graph.npm, graph.routeTree);
 ```
 
-## Version Story (`v1` → `v2`)
+## Version Story (`v3` → `v7`)
 
 | Version | Path | What changed |
 |---|---|---|
-| **v1** | `src/v1/` | Zero-dependency filesystem scanner (`fs.readdirSync`) returning pure `tree.json`. |
-| **v2 (latest)** | `src/v2/` | Keeps `extractTree` and adds `traverseTree` powered by `json-traversal-core`. |
-
-## Default Ignored Entries
-
-- `node_modules`
-- `.git`
-- `.DS_Store`
-- `Thumbs.db`
-
-Override with `extractTree(dir, { ignore: ["node_modules", "dist"] })`.
+| `v1`–`v2` | `archive/src/` | Initial pure `tree.json` scanner + `json-traversal-core` traversal. |
+| `v3`–`v5` | `src/v3/`–`v5/` | Added `json-api-builder-input` role mapping, `--story` pruning, and default `public` ignore. |
+| `v6` | `src/v6/` | Added single-file `--imports` via `ast-knowledge`. |
+| **`v7 (latest)`** | `src/v7/` | Comment-safe import/route parsing, both `npm` and `relative` imports, recursive `--graph` + `routeTree`, `--live-story`, `--entry`, and `--no-map`. |
 
 ## License
 
 MIT © [KeshavSoft](https://github.com/keshavsoft)
-# extract-tree
